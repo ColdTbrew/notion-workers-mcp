@@ -4,6 +4,14 @@ A self-hosted, single-user MCP server for one Notion page tree. Use a compatible
 
 [한국어 설치 안내](#한국어-설치-안내) · [Notion internal connections](https://developers.notion.com/guides/connections-and-tokens/internal-connections) · [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 
+## Connect your client · 설치 가이드
+
+[Claude Desktop](docs/clients.md#claude-desktop) · [Claude Code](docs/clients.md#claude-code) · [Codex CLI / 앱](docs/clients.md#codex) · [에이전트에 바로 붙여넣기 / Copy a setup prompt](docs/agent.md)
+
+New deployment? Start with [Quick start](#quick-start). Already deployed? Keep your existing key and use the client guide above. Only the MCP client key goes into the connector. Keep the Notion token in Worker secrets.
+
+처음이라면 [배포부터 요청하기](docs/agent.md#처음부터-배포하고-연결하기), 이미 서버가 있다면 [연결만 요청하기](docs/agent.md#이미-배포한-worker에-연결만-하기)를 복사하세요. 채팅에 키나 토큰을 넣지 마세요.
+
 ```mermaid
 sequenceDiagram
     participant C as MCP client
@@ -48,7 +56,7 @@ npx wrangler@4 secret put KEY_HASH
 
 Enter each value at its prompt. KEY_HASH is the digest printed by keygen, without its label. The Worker rejects requests until configured. No KV, D1, R2, container or AI inference binding is needed. Free-tier quotas and your AI client's terms still apply.
 
-3. In Claude Desktop, open **Customize → Connectors → Add → Custom → Web**. Use the deployment URL plus `/mcp`. Choose **No sign in** and set the request header `Authorization` to the **Bearer …** value printed by keygen. Other clients must support Streamable HTTP POST with a fixed bearer header. Opening the URL in a browser does not test MCP.
+3. Follow the [client guide](docs/clients.md). Use your deployment URL plus `/mcp`. In Claude Desktop choose No sign in and set the Authorization header to the Bearer value from keygen. In Claude Code or Codex, set PAGE_BRIDGE_KEY to the raw key in the launching shell. Claude Code expands it in .mcp.json and Codex reads it through --bearer-token-env-var. Opening the URL in a browser does not test MCP.
 4. In a new chat, ask the client to invoke `read_page` with no arguments. Verify the root before approving any edits.
 
 ## Tools
